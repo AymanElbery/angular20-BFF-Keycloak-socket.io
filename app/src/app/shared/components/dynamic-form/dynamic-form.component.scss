@@ -1,0 +1,13 @@
+.dynamic-form {
+      max-width: 600px;
+}
+    
+.form-check-group {
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+}
+
+.form-check-group.is-invalid {
+    border-color: #dc3545;
+}

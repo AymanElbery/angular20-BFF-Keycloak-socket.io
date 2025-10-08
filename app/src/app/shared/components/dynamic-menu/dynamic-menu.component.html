@@ -1,0 +1,44 @@
+<nav class="dynamic-menu">
+    <ul class="nav flex-column" *ngIf="filteredMenuItems().length > 0">
+        <li *ngFor="let item of filteredMenuItems()" class="nav-item">
+            <ng-container [ngTemplateOutlet]="menuItemTemplate"
+                [ngTemplateOutletContext]="{ item: item, level: 0 }"></ng-container>
+        </li>
+    </ul>
+</nav>
+
+<ng-template #menuItemTemplate let-item="item" let-level="level">
+    <!-- Menu item with route -->
+    <a *ngIf="item.route && !item.children?.length" [routerLink]="item.route" class="nav-link"
+        [class.active]="item.active" [style.padding-left.px]="level * 20 + 16">
+        <i *ngIf="item.icon" [class]="'bi ' + item.icon" class="me-2"></i>
+        {{ item.label }}
+    </a>
+
+    <!-- Menu item with external URL -->
+    <a *ngIf="item.url && !item.children?.length" [href]="item.url" target="_blank" class="nav-link"
+        [style.padding-left.px]="level * 20 + 16">
+        <i *ngIf="item.icon" [class]="'bi ' + item.icon" class="me-2"></i>
+        {{ item.label }}
+        <i class="bi bi-box-arrow-up-right ms-auto"></i>
+    </a>
+
+    <!-- Menu item with children (collapsible) -->
+    <div *ngIf="item.children && item.children.length > 0">
+        <a class="nav-link dropdown-toggle" [attr.data-bs-toggle]="'collapse'"
+            [attr.data-bs-target]="'#menu-' + item.id" [attr.aria-expanded]="false"
+            [style.padding-left.px]="level * 20 + 16" role="button">
+            <i *ngIf="item.icon" [class]="'bi ' + item.icon" class="me-2"></i>
+            {{ item.label }}
+        </a>
+        <div class="collapse" [id]="'menu-' + item.id">
+            <ul class="nav flex-column">
+                <li *ngFor="let child of getFilteredChildren(item)" class="nav-item">
+                    <ng-container [ngTemplateOutlet]="menuItemTemplate"
+                        [ngTemplateOutletContext]="{ item: child, level: level + 1 }">
+                    </ng-container>
+                </li>
+            </ul>
+        </div>
+    </div>
+</ng-template>
